@@ -9,14 +9,33 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Exception;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::orderByDesc('id')->paginate(10);
-        return view('users.index', ['users' => $users]);
+        // $users = User::orderByDesc('id')->paginate(10);
+        // return view('users.index', ['users' => $users]);
+
+        $users = User::when(
+            $request->filled('name'),
+            fn ($query) => 
+                $query->whereLike('name', '%' . $request->name . '%'),
+            fn ($query) => $query // default: do nothing if 'name' is not filled
+        )
+        ->when(
+            $request->filled('email'),
+            fn ($query) => 
+                $query->whereLike('email', '%' . $request->email . '%'),
+            fn ($query) => $query // default: do nothing if 'email' is not filled
+        )
+        ->orderByDesc('id')
+        ->paginate(10)
+        ->withQueryString();
+
+        return view('users.index', ['users' => $users, 'name' => $request->name]);
     }
 
     public function show(User $user)
