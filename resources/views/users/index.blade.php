@@ -9,6 +9,18 @@
 
             <x-alert />
 
+            <form class="pb-3 grid xl:grid-cols-5 md:grid-cols-2 gap-2 items-end">
+
+                <input type="text" name="name" class="form-input" placeholder="Digite o nome" value="{{ request('name') }}">
+
+                <input type="text" name="email" class="form-input" placeholder="Digite o e-mail" value="{{ request('email') }}">
+
+                <div class="flex gap-1">
+                    <button type="submit" class="btn-primary">Pesquisar</button>
+                    <a href="{{ route('user.index') }}" class="btn-warning">Limpar</a>
+                </div>
+            </form>
+
             <div class="table-container">
                 <table class="table">
                     <thead>
