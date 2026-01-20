@@ -113,19 +113,19 @@
 
     /* Inicio Botões */
     .btn-primary {
-        @apply bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors;
+        @apply bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600 transition-colors;
     }
     .btn-secondary {
-        @apply bg-cyan-500 text-white px-4 py-2 rounded-md hover:bg-cyan-600 transition-colors;
+        @apply bg-cyan-500 text-white p-2 rounded-md hover:bg-cyan-600 transition-colors;
     }
     .btn-success {
-        @apply bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 transition-colors;
+        @apply bg-green-500 text-white p-2 rounded-md hover:bg-green-600 transition-colors;
     }
     .btn-warning {
-        @apply bg-yellow-500 text-white px-4 py-2 rounded-md hover:bg-yellow-600 transition-colors;
+        @apply bg-yellow-500 text-white p-2 rounded-md hover:bg-yellow-600 transition-colors;
     }
     .btn-danger {
-        @apply bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors;
+        @apply bg-red-500 text-white p-2 rounded-md hover:bg-red-600 transition-colors;
     }
     /* Fim Botões */
 
